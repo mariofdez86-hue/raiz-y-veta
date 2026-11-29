@@ -145,8 +145,9 @@ js/datos.js             EL CATÁLOGO (piezas, precios, fotos)
 js/app.js               carrito y pedido por WhatsApp
 js/mesa3d.js            la mesa que gira (archivo empaquetado, no se toca)
 js/mesa3d.fuente.js     el código legible de la mesa, por si hay que cambiarla
-img/                    las fotos
+img/                    las fotos y los archivos del logo
 qr/                     los QR y las etiquetas para imprimir
+CNAME                   el dominio raizyveta.es (no lo toques)
 ```
 
 Si alguna vez hay que cambiar la mesa 3D, se edita `js/mesa3d.fuente.js` y se
@@ -158,7 +159,39 @@ npx esbuild js/mesa3d.fuente.js --bundle --minify --format=esm --outfile=js/mesa
 
 ---
 
-## 7. Cosas que conviene saber
+## 7. El logo
+
+El sello es el testero de un tablón: los anillos del tronco, con el corazón
+descentrado como en la madera de verdad, y a la derecha la franja maciza de la
+corteza, el canto vivo. Ya está puesto en la cabecera de la web, en el icono de
+la pestaña y en las ocho etiquetas del QR.
+
+En `img/` tienes los archivos sueltos para la imprenta, el vinilo o quien os
+haga el hierro de marcar:
+
+| Archivo | Para qué |
+|---|---|
+| `logo-marca.svg` | **El bueno para imprenta.** El sello solo, en vector, color nogal. Se agranda lo que haga falta sin pixelarse. |
+| `logo-marca-claro.svg` | El mismo en color lino, para fondos oscuros. |
+| `logo-completo.png` | Sello y letras juntos, 2331 px de ancho, fondo transparente. |
+| `logo-completo-claro.png` | El mismo en claro, para fondos oscuros. |
+| `logo-marca.png` | El sello solo en PNG, 1200 px, por si os piden PNG. |
+| `icono.svg` | El icono de la pestaña del navegador. |
+| `icono-180.png` | El icono para cuando alguien guarda la web en la pantalla de su móvil. |
+
+Cuatro reglas y ya:
+
+- **Un solo color siempre.** Nunca con sombra ni con degradado.
+- **Aire alrededor:** deja libre a los lados lo que mida el sello de alto.
+- **Tamaño mínimo:** 10 mm impreso. Por debajo se empasta.
+- **No lo estires.** Se agranda y se achica guardando la proporción.
+
+Las letras son Alegreya (el nombre) y Archivo (el «taller de madera»). Las dos
+son gratuitas y están en Google Fonts, por si alguna imprenta las pide.
+
+---
+
+## 8. Cosas que conviene saber
 
 - **No se cobra por la web.** El cliente manda el pedido por WhatsApp y el
   precio final, el plazo y el pago se cierran hablando. Si algún día quieres
@@ -173,7 +206,7 @@ npx esbuild js/mesa3d.fuente.js --bundle --minify --format=esm --outfile=js/mesa
 
 ---
 
-## 8. La skill Hallmark
+## 9. La skill Hallmark
 
 En `.claude/skills/hallmark/` está [Hallmark](https://github.com/Nutlope/hallmark), una
 skill de diseño para agentes de código: 50 temas, reglas de maquetación y un linter

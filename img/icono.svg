@@ -1,9 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#190f09"/>
-  <g fill="none" stroke="#c99458" stroke-width="3" stroke-linecap="round">
-    <path d="M32 10c-12 8-12 36 0 44"/>
-    <path d="M22 12c-10 9-10 31 0 40" opacity=".65"/>
-    <path d="M42 10c12 8 12 36 0 44" opacity=".85"/>
-    <path d="M52 12c10 9 10 31 0 40" opacity=".5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Raíz y Veta">
+  <title>Raíz y Veta</title>
+  <rect width="120" height="120" rx="22" fill="#190f09"/>
+  <defs><clipPath id="corte"><circle cx="60" cy="60" r="50"/></clipPath></defs>
+  <g transform="translate(60 60) scale(.8) translate(-60 -60)">
+    <g clip-path="url(#corte)">
+      <circle cx="44" cy="66" r="8" fill="#f3ece0"/>
+      <g fill="none" stroke="#f3ece0" stroke-width="9">
+        <circle cx="45" cy="65" r="25"/>
+        <circle cx="47" cy="63" r="48"/>
+      </g>
+    </g>
+    <path d="M86.5,17.6 A50,50 0 0 1 86.5,102.4 C90,92 96,82 88,72 C80,62 92,50 86,38 C83,30 84,23 86.5,17.6 Z" fill="#f3ece0"/>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="#f3ece0" stroke-width="11"/>
   </g>
 </svg>
