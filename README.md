@@ -216,6 +216,9 @@ cada cara.
 El color llega hasta el borde y nada escrito baja de **8 mm** del canto, así que
 corten por donde corten no se come ni una letra.
 
+**Las octavillas no llevan el teléfono.** La única puerta de entrada es el QR y
+`raizyveta.es`; desde la web el botón de WhatsApp ya lleva tu número.
+
 Si la imprenta te pide otra medida (A6 es 105 × 148 mm, A5 es 148 × 210 mm),
 dímelo y te saco el PDF con esa medida: es cambiar una línea.
 
