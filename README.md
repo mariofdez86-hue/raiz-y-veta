@@ -147,6 +147,7 @@ js/mesa3d.js            la mesa que gira (archivo empaquetado, no se toca)
 js/mesa3d.fuente.js     el código legible de la mesa, por si hay que cambiarla
 img/                    las fotos y los archivos del logo
 qr/                     los QR y las etiquetas para imprimir
+octavillas/             las octavillas para los buzones, en PDF y en HTML
 CNAME                   el dominio raizyveta.es (no lo toques)
 ```
 
@@ -191,7 +192,35 @@ son gratuitas y están en Google Fonts, por si alguna imprenta las pide.
 
 ---
 
-## 8. Cosas que conviene saber
+## 8. Las octavillas para los buzones
+
+En la carpeta `octavillas/`:
+
+| Archivo | Para qué |
+|---|---|
+| `octavillas-raiz-y-veta.pdf` | **Lo que le llevas a la copistería.** Dos hojas, cuatro octavillas, todo montado. |
+| `octavillas-para-imprimir.html` | Lo mismo para imprimir en casa. Ábrelo en el navegador y dale a imprimir. |
+
+Son A5 (media cuartilla), dos por folio. **Hay dos modelos:** la hoja 1 es la de
+las mesas y la hoja 2 la de carpintería a medida.
+
+- **En casa:** folio A4 **apaisado**, al 100 % (sin «ajustar a la página») y, si
+  la impresora lo permite, **sin márgenes**. Corta por la raya de puntos.
+- **En copistería:** pide A5 a color en papel de 150 gramos. Aguanta el buzón
+  mucho mejor que el folio normal, y cuesta poco más.
+
+Antes de repartir mil, imprime una y **escanea el QR con tu propio móvil**.
+
+### Para cambiarles el texto o la foto
+
+Las dos octavillas están dentro de `octavillas-para-imprimir.html`. Busca el
+titular que quieras cambiar y cámbialo ahí mismo; la foto es la línea que pone
+`<img src="../img/...">`. Si tocas el HTML, el PDF **no** se actualiza solo:
+hay que volver a generarlo, o imprimir directamente desde el navegador.
+
+---
+
+## 9. Cosas que conviene saber
 
 - **No se cobra por la web.** El cliente manda el pedido por WhatsApp y el
   precio final, el plazo y el pago se cierran hablando. Si algún día quieres
@@ -206,7 +235,7 @@ son gratuitas y están en Google Fonts, por si alguna imprenta las pide.
 
 ---
 
-## 9. La skill Hallmark
+## 10. La skill Hallmark
 
 En `.claude/skills/hallmark/` está [Hallmark](https://github.com/Nutlope/hallmark), una
 skill de diseño para agentes de código: 50 temas, reglas de maquetación y un linter
