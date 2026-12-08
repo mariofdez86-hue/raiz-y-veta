@@ -147,7 +147,7 @@ js/mesa3d.js            la mesa que gira (archivo empaquetado, no se toca)
 js/mesa3d.fuente.js     el código legible de la mesa, por si hay que cambiarla
 img/                    las fotos y los archivos del logo
 qr/                     los QR y las etiquetas para imprimir
-octavillas/             las octavillas para los buzones, en PDF y en HTML
+octavillas/             las octavillas para los buzones: para la imprenta y para casa
 CNAME                   el dominio raizyveta.es (no lo toques)
 ```
 
@@ -194,15 +194,40 @@ son gratuitas y están en Google Fonts, por si alguna imprenta las pide.
 
 ## 8. Las octavillas para los buzones
 
-En la carpeta `octavillas/`:
+Hay **dos modelos** de octavilla: la de las **mesas** y la de **carpintería a
+medida**. Y hay dos juegos de archivos, según dónde las imprimas.
+
+### A) Para una imprenta de internet (360imprimir, Printful, Vistaprint…)
 
 | Archivo | Para qué |
 |---|---|
-| `octavillas-raiz-y-veta.pdf` | **Lo que le llevas a la copistería.** Dos hojas, cuatro octavillas, todo montado. |
-| `octavillas-para-imprimir.html` | Lo mismo para imprimir en casa. Ábrelo en el navegador y dale a imprimir. |
+| `octavillas/imprenta-mesa-109x152.pdf` | El modelo de las mesas. **Una sola octavilla, 109 × 152 mm.** |
+| `octavillas/imprenta-carpinteria-109x152.pdf` | El modelo de carpintería, igual de tamaño. |
 
-Son A5 (media cuartilla), dos por folio. **Hay dos modelos:** la hoja 1 es la de
-las mesas y la hoja 2 la de carpintería a medida.
+Estas imprentas te piden **un archivo por cara y una sola octavilla dentro**, a
+la medida exacta del producto. Súbelo tal cual en «Anverso». Si solo imprimes
+una cara, en «Reverso» déjalo en blanco; si quieres las dos, sube un modelo en
+cada cara.
+
+> **Importante:** no subas el PDF A4 de abajo a una imprenta de internet. El
+> A4 lleva dos octavillas por hoja y su programa lo encoge entero dentro de la
+> medida del producto: sale partido por la mitad, con la raya de corte en medio.
+
+El color llega hasta el borde y nada escrito baja de **8 mm** del canto, así que
+corten por donde corten no se come ni una letra.
+
+Si la imprenta te pide otra medida (A6 es 105 × 148 mm, A5 es 148 × 210 mm),
+dímelo y te saco el PDF con esa medida: es cambiar una línea.
+
+### B) Para imprimir en casa o en la copistería de la esquina
+
+| Archivo | Para qué |
+|---|---|
+| `octavillas/octavillas-para-imprimir.html` | Ábrelo en el navegador y dale a imprimir. Dos octavillas por folio. |
+| `octavillas/octavillas-raiz-y-veta.pdf` | Lo mismo ya en PDF, por si lo llevas en un pendrive. |
+
+Son A5, dos por folio A4: la hoja 1 son dos de las mesas y la hoja 2 dos de
+carpintería.
 
 - **En casa:** folio A4 **apaisado**, al 100 % (sin «ajustar a la página») y, si
   la impresora lo permite, **sin márgenes**. Corta por la raya de puntos.
@@ -213,10 +238,12 @@ Antes de repartir mil, imprime una y **escanea el QR con tu propio móvil**.
 
 ### Para cambiarles el texto o la foto
 
-Las dos octavillas están dentro de `octavillas-para-imprimir.html`. Busca el
-titular que quieras cambiar y cámbialo ahí mismo; la foto es la línea que pone
-`<img src="../img/...">`. Si tocas el HTML, el PDF **no** se actualiza solo:
-hay que volver a generarlo, o imprimir directamente desde el navegador.
+El texto está en dos sitios, porque son dos archivos distintos:
+`octavillas/octavillas-para-imprimir.html` (el de casa) y
+`octavillas/para-imprenta.html` (el de la imprenta). Busca el titular que
+quieras cambiar y cámbialo ahí mismo; la foto es la línea que pone
+`<img src="../img/...">`. Si tocas el HTML, los PDF **no** se actualizan solos:
+hay que volver a generarlos, o imprimir directamente desde el navegador.
 
 ---
 

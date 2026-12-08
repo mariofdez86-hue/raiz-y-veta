@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Octavillas para la imprenta — 109 × 152 mm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+  /* Una octavilla por pagina, a la medida que pide la imprenta: 109 x 152 mm.
+     El fondo llega hasta el borde (sangrado) y nada escrito baja de 8 mm
+     del canto, asi que da igual por donde corten. */
+  @page { size: 109mm 152mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e4e0d8; }
+  body {
+    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    color: #190f09;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .aviso {
+    max-width: 150mm; margin: 0 auto; padding: 6mm 8mm;
+    font-size: 10pt; line-height: 1.5; color: #4a3f36;
+  }
+  .aviso b { color: #190f09; }
+
+  .octavilla {
+    width: 109mm; height: 152mm;
+    margin: 0 auto 6mm;
+    display: flex; flex-direction: column;
+    background: #fbf8f3;
+    overflow: hidden;
+    position: relative;
+  }
+  .octavilla:last-of-type { margin-bottom: 0; }
+
+  /* ---- La foto, a sangre por arriba y por los lados ---- */
+  .foto { height: 57mm; flex: none; overflow: hidden; background: #190f09; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .octavilla.mesa   .foto img { object-position: center 34%; }
+  .octavilla.taller .foto img { object-position: center 46%; }
+
+  /* ---- El cuerpo ---- */
+  .cuerpo {
+    flex: 1; min-height: 0;
+    padding: 6mm 9mm 3mm;
+    display: flex; flex-direction: column;
+  }
+  .firma { display: flex; align-items: center; gap: 2.4mm; }
+  .firma .sello { width: 8.5mm; height: 8.5mm; flex: none; color: #8a5a2b; }
+  .firma .nombre {
+    font-family: 'Alegreya', Georgia, serif;
+    font-size: 13pt; font-weight: 500; line-height: 1;
+  }
+  .firma .nombre i { font-style: italic; font-weight: 400; color: #8a5a2b; }
+  .firma .donde {
+    display: block; font-family: 'Archivo', Arial, sans-serif;
+    font-size: 5.2pt; letter-spacing: .2em; text-transform: uppercase;
+    color: #8a5a2b; font-weight: 500; margin-top: 1.2mm;
+  }
+
+  h1 {
+    font-family: 'Alegreya', Georgia, serif;
+    font-weight: 500; font-size: 15.5pt; line-height: 1.12;
+    letter-spacing: -.005em; margin: 4.5mm 0 0; text-wrap: balance;
+  }
+  .cuerpo p {
+    font-size: 7.6pt; line-height: 1.45; color: #43382e;
+    margin: 3mm 0 0;
+  }
+  .cuerpo .remate {
+    margin-top: auto; padding-top: 2.5mm;
+    font-size: 6.8pt; color: #6b5c4c;
+  }
+
+  /* ---- El pie oscuro, a sangre por abajo y por los lados ---- */
+  .pie {
+    flex: none; height: 36mm;
+    background: #190f09; color: #f3ece0;
+    padding: 6mm 9mm 8mm;
+    display: flex; align-items: center; gap: 5mm;
+  }
+  .pie .qr { width: 22mm; height: 22mm; flex: none; background: #fff; padding: 1.8mm; }
+  .pie .qr svg { display: block; width: 100%; height: 100%; }
+  .pie .texto { min-width: 0; }
+  .pie .mira {
+    font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase;
+    color: #c99458; font-weight: 500; margin: 0;
+  }
+  .pie .web {
+    font-family: 'Alegreya', Georgia, serif;
+    font-size: 15pt; font-weight: 500; margin: 1mm 0 0; line-height: 1;
+  }
+  .pie .tel {
+    font-size: 10.5pt; font-weight: 600; margin: 2.2mm 0 0; line-height: 1.2;
+    white-space: nowrap;
+  }
+  .pie .tel span {
+    display: block; font-size: 6pt; font-weight: 400;
+    letter-spacing: .07em; text-transform: uppercase; color: #c5b7a3;
+    margin-bottom: .6mm;
+  }
+
+  @media print {
+    .aviso { display: none; }
+    html, body { background: #fff; }
+    .octavilla { margin: 0; break-after: page; }
+    .octavilla:last-of-type { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<p class="aviso">
+  <b>Este archivo es para la imprenta, no para casa.</b> Cada página es una octavilla
+  de 109 × 152 mm, que es la medida que piden en 360imprimir y en casi todas las
+  imprentas de internet para este formato. El color llega hasta el borde y nada
+  escrito baja de 8 mm del canto, así que corten por donde corten no se come nada.
+  <br>Para imprimir en casa usa el otro archivo, <b>octavillas-para-imprimir.html</b>,
+  que trae dos por folio A4.
+</p>
+
+<!-- El sello del logo, una sola vez, y luego se reutiliza -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="corte-sello"><circle cx="60" cy="60" r="50"/></clipPath>
+    <symbol id="sello" viewBox="0 0 120 120">
+      <g clip-path="url(#corte-sello)">
+        <circle cx="44" cy="67" r="4.5" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-width="5">
+          <circle cx="44.4" cy="66.5" r="14"/>
+          <circle cx="45"   cy="65.7" r="24"/>
+          <circle cx="45.8" cy="64.7" r="35"/>
+          <circle cx="46.6" cy="63.6" r="46"/>
+          <circle cx="47.4" cy="62.4" r="58"/>
+          <circle cx="48.2" cy="61"   r="70"/>
+        </g>
+      </g>
+      <path d="M86.5,17.6 A50,50 0 0 1 86.5,102.4 C90,92 96,82 88,72 C80,62 92,50 86,38 C83,30 84,23 86.5,17.6 Z" fill="currentColor"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<article class="octavilla mesa">
+  <div class="foto"><img src="../img/mesa-comedor-pieza-unica.jpg" alt="Mesa de comedor de un solo tablón con el canto vivo"></div>
+  <div class="cuerpo">
+      <div class="firma">
+        <svg class="sello" aria-hidden="true"><use href="#sello"/></svg>
+        <div>
+          <span class="nombre">Raíz <i>y</i> Veta</span>
+          <span class="donde">Taller de madera · Madrid</span>
+        </div>
+      </div>
+    <h1>El ancho de tu mesa es el ancho que tenía el árbol.</h1>
+    <p>Mesas de un solo tablón, con su canto vivo, hechas a la medida de tu casa. No son listones pegados: el tablero es una pieza. También sofás, mecedoras, mesas de centro y dormitorio.</p>
+    <p class="remate">Somos dos. Lo hacemos y lo montamos nosotros.</p>
+  </div>
+    <div class="pie">
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#190f09" d="M2 2.5h7m1 0h1m2 0h1m5 0h1m2 0h1m1 0h7M2 3.5h1m5 0h1m5 0h3m1 0h2m1 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h2m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m2 0h4m2 0h2m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m4 0h3m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h1m2 0h4m2 0h3m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m2 0h1m1 0h2m2 0h1M4 10.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h2m3 0h1m2 0h1M3 11.5h1m1 0h1m1 0h1m4 0h2m1 0h2m1 0h1m2 0h4m5 0h1M2 12.5h1m1 0h1m1 0h3m2 0h2m1 0h2m1 0h1m2 0h3m6 0h2M2 13.5h4m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1M2 14.5h2m1 0h2m1 0h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h2M3 15.5h2m1 0h1m2 0h1m1 0h1m4 0h2m4 0h4m4 0h1M2 16.5h1m1 0h1m1 0h3m3 0h3m2 0h2m3 0h4m2 0h3M4 17.5h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h2m5 0h1M3 18.5h1m2 0h1m1 0h1m5 0h4m1 0h1m2 0h3m2 0h1M4 19.5h2m1 0h1m2 0h3m1 0h1m1 0h3m1 0h2m2 0h2m3 0h2M2 20.5h1m1 0h8m1 0h1m2 0h1m1 0h3m2 0h1m1 0h6M3 21.5h1m1 0h1m5 0h1m3 0h2m3 0h1m1 0h1m1 0h2M2 22.5h1m2 0h5m1 0h1m4 0h2m2 0h8m1 0h2M10 23.5h2m3 0h1m3 0h2m1 0h1m3 0h1m3 0h1M2 24.5h7m5 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h1m1 0h1m1 0h4m4 0h1m3 0h1m2 0h2M2 26.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h6M2 27.5h1m1 0h3m1 0h1m2 0h2m3 0h3m1 0h1m1 0h2m2 0h1M2 28.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m3 0h2m1 0h1m1 0h1M2 29.5h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h4m1 0h1m3 0h1M2 30.5h7m3 0h2m4 0h1m3 0h2m2 0h1m2 0h2"/></svg></div>
+      <div class="texto">
+        <p class="mira">Mira los trabajos</p>
+        <p class="web">raizyveta.es</p>
+        <p class="tel"><span>Presupuesto sin compromiso</span>636 03 58 48</p>
+      </div>
+    </div>
+</article>
+
+<article class="octavilla taller">
+  <div class="foto"><img src="../img/salon-conjunto.jpg" alt="Salón con sofá de madera maciza, mecedora y mesa de centro de canto vivo"></div>
+  <div class="cuerpo">
+      <div class="firma">
+        <svg class="sello" aria-hidden="true"><use href="#sello"/></svg>
+        <div>
+          <span class="nombre">Raíz <i>y</i> Veta</span>
+          <span class="donde">Taller de madera · Madrid</span>
+        </div>
+      </div>
+    <h1>¿Vas a vestir un armario o a hacer la cocina?</h1>
+    <p>Carpintería a medida en madera maciza: armarios vestidos, cocinas, estanterías, puertas y lo que haga falta, a la medida exacta de tu casa. Y si quieres, la mesa a juego.</p>
+    <p class="remate">Vamos, lo medimos y te decimos lo que cuesta. Sin compromiso.</p>
+  </div>
+    <div class="pie">
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#190f09" d="M2 2.5h7m1 0h1m2 0h1m5 0h1m2 0h1m1 0h7M2 3.5h1m5 0h1m5 0h3m1 0h2m1 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h2m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m2 0h4m2 0h2m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m4 0h3m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h1m2 0h4m2 0h3m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m2 0h1m1 0h2m2 0h1M4 10.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h2m3 0h1m2 0h1M3 11.5h1m1 0h1m1 0h1m4 0h2m1 0h2m1 0h1m2 0h4m5 0h1M2 12.5h1m1 0h1m1 0h3m2 0h2m1 0h2m1 0h1m2 0h3m6 0h2M2 13.5h4m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1M2 14.5h2m1 0h2m1 0h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h2M3 15.5h2m1 0h1m2 0h1m1 0h1m4 0h2m4 0h4m4 0h1M2 16.5h1m1 0h1m1 0h3m3 0h3m2 0h2m3 0h4m2 0h3M4 17.5h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h2m5 0h1M3 18.5h1m2 0h1m1 0h1m5 0h4m1 0h1m2 0h3m2 0h1M4 19.5h2m1 0h1m2 0h3m1 0h1m1 0h3m1 0h2m2 0h2m3 0h2M2 20.5h1m1 0h8m1 0h1m2 0h1m1 0h3m2 0h1m1 0h6M3 21.5h1m1 0h1m5 0h1m3 0h2m3 0h1m1 0h1m1 0h2M2 22.5h1m2 0h5m1 0h1m4 0h2m2 0h8m1 0h2M10 23.5h2m3 0h1m3 0h2m1 0h1m3 0h1m3 0h1M2 24.5h7m5 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h1m1 0h1m1 0h4m4 0h1m3 0h1m2 0h2M2 26.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h6M2 27.5h1m1 0h3m1 0h1m2 0h2m3 0h3m1 0h1m1 0h2m2 0h1M2 28.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m3 0h2m1 0h1m1 0h1M2 29.5h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h4m1 0h1m3 0h1M2 30.5h7m3 0h2m4 0h1m3 0h2m2 0h1m2 0h2"/></svg></div>
+      <div class="texto">
+        <p class="mira">Mira los trabajos</p>
+        <p class="web">raizyveta.es</p>
+        <p class="tel"><span>Presupuesto sin compromiso</span>636 03 58 48</p>
+      </div>
+    </div>
+</article>
+
+</body>
+</html>
