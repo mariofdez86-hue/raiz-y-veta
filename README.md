@@ -119,19 +119,46 @@ nuevo. Los QR ya pegados en las mesas seguirán funcionando.
 
 ---
 
-## 5. Los QR para las mesas de muestra
+## 5. Las pegatinas y los QR
 
-En la carpeta `qr/`:
+En la carpeta `pegatinas/` hay dos diseños: la **pegatina redonda** de marca
+(50 mm, el sello con el nombre alrededor) y la **etiqueta con QR** de 90 × 52 mm,
+para pegar en las piezas y en las mesas de muestra.
+
+### Para imprimir en casa o en la copistería
 
 | Archivo | Para qué |
 |---|---|
-| `etiquetas-para-imprimir.html` | **Lo que buscas.** Ábrelo en el navegador y dale a imprimir: salen 8 etiquetas en un A4 para recortar y pegar en las mesas. |
-| `qr-grande.png` | El QR suelto en grande, por si lo mandas a una imprenta o lo pones en un cartel. |
-| `qr.svg` | El que sale en la propia web. |
+| `pegatinas/pegatinas-para-imprimir.html` | Ábrelo en el navegador y dale a imprimir. Hoja 1: 15 redondas. Hoja 2: 8 etiquetas con QR. |
+| `pegatinas/pegatinas-raiz-y-veta.pdf` | Lo mismo ya en PDF. |
 
-Imprime al **100 %**, sin «ajustar a la página», o el QR puede salir pequeño.
-Antes de pegar nada, escanea una etiqueta con tu propio móvil y comprueba que
-abre la web.
+Pide **papel adhesivo A4** (en cualquier copistería lo tienen, y en papelerías
+se vende por paquetes). Imprime al **100 %**, sin «ajustar a la página». Las
+redondas van alternadas oscuras y claras para que veas cuál te gusta más; la
+clara lleva un filo finísimo para saber por dónde cortar.
+
+### Para una imprenta de internet
+
+| Archivo | Para qué |
+|---|---|
+| `pegatinas/pegatina-redonda-oscura-56mm.pdf` | La redonda oscura, lista para subir. |
+| `pegatinas/pegatina-redonda-clara-56mm.pdf` | La misma en claro. |
+| `pegatinas/pegatina-redonda-imprenta.html` | El archivo del que salen esos dos PDF. |
+
+La página mide 56 × 56 mm porque lleva **3 mm de sangre** por cada lado: el
+corte va a **50 mm de diámetro**. Cuando pidas pegatinas redondas, esa es la
+medida que tienes que decirles.
+
+### El QR suelto
+
+| Archivo | Para qué |
+|---|---|
+| `qr/qr-grande.png` | El QR solo y en grande, por si lo pones en un cartel. |
+| `qr/qr.svg` | El que sale en la propia web. |
+| `qr/etiquetas-para-imprimir.html` | Las etiquetas viejas, en blanco y negro. Siguen valiendo para una impresión rápida. |
+
+Antes de pegar nada, **escanea una pegatina con tu propio móvil** y comprueba
+que abre la web.
 
 ---
 
@@ -148,6 +175,7 @@ js/mesa3d.fuente.js     el código legible de la mesa, por si hay que cambiarla
 img/                    las fotos y los archivos del logo
 qr/                     los QR y las etiquetas para imprimir
 octavillas/             las octavillas para los buzones: para la imprenta y para casa
+pegatinas/              las pegatinas redondas y las etiquetas con QR
 CNAME                   el dominio raizyveta.es (no lo toques)
 ```
 
